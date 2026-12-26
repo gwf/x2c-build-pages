@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en" data-astro-cid-lcdefpme><head><meta charset="utf-8"><base href="/ide/"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17181c"><meta name="description" content="Edit, compile and run x2c programs in your browser."><title>x2c.build</title><link rel="manifest" href="./ide.webmanifest"><link rel="icon" href="./x2c-naked.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="stylesheet" href="/ide/assets/index.DSTK6nnn.css"></head><body data-astro-cid-lcdefpme><div id="workspace" data-astro-cid-lcdefpme><canvas data-share-runtime="1kX39tMTt7VQmrOlzKKQyfD-RcyyPnUNoWfSqaNBsjA" data-sdk="e3c73ffce505671056ba49b48f75277d76b10a44a97899f9e094a09be19b02a2" data-counter-source="c966dfcf596ce4fcc6237b114860a03a096bb21333ac80d48a7200bb7ca5f0d0" data-counter-wasm="26de7454feae9d49d46ae3857e3eaf344b1b71793a3d1870b9dc60e985c6a7a6" data-counter-code="187917fec11fdbd135f7fc14caa1820a016367875a66d854d98b198db6d93e84" data-counter-bindings="591cda86fec9dd18a8a4fbc2711bc53b5a414260e5c34bdf38e53c5702ecc6fb" data-revision="c41815d0a55bcc6b9163f4b5e2edc92399a07433" data-programs="[&quot;packages/x2cui/examples/counter.x&quot;,&quot;/*  counter.x -- a small interface supplied by an imported package */\nimport \&quot;x2cui\&quot; with App, Ui;\n\nint main(void) {\n  App app = auto App.open(title: \&quot;Counter\&quot;, width: 360, height: 240);\n  int clicks = 0;\n  while (app.frame()) {\n    Ui ui = app.ui();\n    ui.column (pad: 24, gap: 12) {\n      ui.heading(\&quot;A tiny counter\&quot;, 2);\n      if (ui.button(\&quot;Add one\&quot;, variant: primary))\n        clicks++;\n      ui.text(%\&quot;Clicked $clicks times.\&quot;);\n    }\n  }\n  return 0;\n}\n&quot;]" id="canvas" tabindex="0" aria-label="x2c.build" data-astro-cid-lcdefpme></canvas><button id="share-running" type="button" hidden data-astro-cid-lcdefpme>Share</button></div><textarea id="ide-input" aria-label="IDE text input" tabindex="-1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-astro-cid-lcdefpme></textarea><div id="collaboration" hidden data-astro-cid-lcdefpme><button id="agent" type="button" title="Allow agents to read, edit and run apps in this browser profile" data-astro-cid-lcdefpme>Connect agent</button><button id="recover" type="button" hidden data-astro-cid-lcdefpme>Restore draft</button><div id="agent-activity" data-astro-cid-lcdefpme><span id="agent-status" role="status" data-astro-cid-lcdefpme></span><span id="agent-time" aria-hidden="true" data-astro-cid-lcdefpme></span></div></div><div id="notice" role="status" data-astro-cid-lcdefpme>Opening x2c.build...</div><dialog id="new-app" aria-labelledby="new-title" data-astro-cid-lcdefpme><form data-astro-cid-lcdefpme><h2 id="new-title" data-astro-cid-lcdefpme>New file</h2><label for="app-name" data-astro-cid-lcdefpme>File name</label><input id="app-name" type="text" inputmode="text" enterkeyhint="done" required autofocus placeholder="my_app" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="name-hint name-error" data-astro-cid-lcdefpme><p id="name-hint" data-astro-cid-lcdefpme>Autosaved on this device as a .x file</p><p id="name-error" role="alert" data-astro-cid-lcdefpme></p><footer data-astro-cid-lcdefpme><button type="button" data-astro-cid-lcdefpme>Cancel</button><button type="submit" data-astro-cid-lcdefpme>Create</button></footer></form></dialog><output id="offline" hidden data-astro-cid-lcdefpme></output><dialog id="share-kind" data-links closedby="any" aria-labelledby="share-kind-title" data-astro-cid-lcdefpme><form method="dialog" data-astro-cid-lcdefpme><header data-astro-cid-lcdefpme><h2 id="share-kind-title" data-astro-cid-lcdefpme>Share app</h2><button value="cancel" aria-label="Cancel" data-astro-cid-lcdefpme>&times;</button></header><button value="build" aria-label="Share build" data-astro-cid-lcdefpme>Share build<small data-astro-cid-lcdefpme>Run this version without the source</small></button><button value="source" aria-label="Share source" data-astro-cid-lcdefpme>Share source<small data-astro-cid-lcdefpme>Let someone edit a copy</small></button><button value="html" aria-label="Download HTML" data-astro-cid-lcdefpme>Download HTML<small data-astro-cid-lcdefpme>Save one runnable file</small></button><button value="web" aria-label="Download web app ZIP" data-astro-cid-lcdefpme>Download web app ZIP<small data-astro-cid-lcdefpme>Host an offline app on your site</small></button></form></dialog><dialog id="download-app" data-links closedby="any" aria-labelledby="download-title" data-astro-cid-lcdefpme><header data-astro-cid-lcdefpme><h2 id="download-title" data-astro-cid-lcdefpme>Download app</h2><form method="dialog" data-astro-cid-lcdefpme><button aria-label="Close" data-astro-cid-lcdefpme>&times;</button></form></header><p data-instructions data-astro-cid-lcdefpme></p><p role="status" data-astro-cid-lcdefpme></p><a hidden data-astro-cid-lcdefpme></a></dialog><dialog id="host-app" data-links closedby="any" aria-labelledby="install-title" data-astro-cid-lcdefpme><header data-astro-cid-lcdefpme><h2 id="install-title" data-astro-cid-lcdefpme>Share</h2><span id="running" data-astro-cid-lcdefpme></span><form method="dialog" data-astro-cid-lcdefpme><button aria-label="Close" data-astro-cid-lcdefpme>&times;</button></form></header><div data-link-consent hidden data-astro-cid-lcdefpme><p data-astro-cid-lcdefpme>Store the source online to create a link. Anyone with the link can read it.</p><button type="button" data-astro-cid-lcdefpme>Create QR</button></div><button type="button" data-link-open hidden data-astro-cid-lcdefpme>Open in Safari</button><button type="button" data-link-copy aria-live="polite" hidden data-astro-cid-lcdefpme>Copy link</button><button type="button" data-link-share hidden data-astro-cid-lcdefpme>Share link</button><details data-link-qr hidden data-astro-cid-lcdefpme><summary data-astro-cid-lcdefpme>QR code</summary><div id="qr" data-astro-cid-lcdefpme></div></details><input data-link-field aria-label="Link" readonly hidden data-astro-cid-lcdefpme><p data-link-status role="status" data-astro-cid-lcdefpme></p></dialog><output id="link-notice" hidden data-astro-cid-lcdefpme>This link could not be read.</output><script type="module" src="/ide/assets/index.astro_astro_type_script_index_0_lang.BpHZb_Gv.js"></script><script type="module">
+    const canvas = document.querySelector("#canvas");
+    const notice = document.querySelector("#notice");
+    try {
+      if (!WebAssembly.Suspending || !canvas.getContext("webgl2"))
+        throw Error("This editor requires JSPI and WebGL 2.");
+      // The JS imports and Wasm module must come from the same build.
+      const asset = name => "./" + name + "?v=" + canvas.dataset.revision;
+      // Use the same module instance as WebMCP so the editor and
+      // inspected previews wake while an agent awaits a background tab.
+      const {frameWait} = await import("./frame-wait.mjs");
+      window.ideFrameWait = frameWait;
+      const {default:start} = await import(asset("ide.js"));
+      const {compiler} = await import(asset("compiler.mjs"));
+      const {openWorkspace} = await import(asset("storage.mjs"));
+      const params = new URLSearchParams(location.search);
+      const embedded = params.get("embed") === "1";
+      // Embedded lessons must also run with third-party storage blocked.
+      // Never load or mutate the personal workspace from an embedded lesson.
+      const store = embedded ? {items:null, legacy:[], async save(items) { this.items = items; },
+        async reset() { this.items = null; }} : await openWorkspace();
+      const {installMobile} = await import(asset("mobile.mjs"));
+      const {pasteReference, readSourceBundle, validName} = await import("./payload.mjs");
+      // A link can add one document or select one from the catalog. Neither
+      // runs until the visitor presses Run.
+      let request = params.get("open") ?? "", shared = [], bundle = [];
+      const pasteLink = /^#(?:p|bundle)=/.test(location.hash);
+      const sharedLink = pasteLink || /^#(?:src|bundle)\./.test(location.hash);
+      if (sharedLink) {
+        try {
+          const paste = pasteReference(location.hash);
+          const name = params.get("name") ?? paste?.toLowerCase() ?? "";
+          if (!validName(name)) throw Error("Invalid name");
+          const {input, source, files} = await readSourceBundle(name, location.hash);
+          if (files) {
+            const {receiveImport} = await import(asset("archive.mjs"));
+            bundle = receiveImport(store.items ?? store.legacy,
+              Object.entries(files).map(([path, text]) => [path.slice(6), text]));
+            request = "local/" + bundle[0][0] + "/" + input.slice(6);
+          } else {
+            request = "shared/" + name + ".x";
+            shared = [request, source];
+          }
+        } catch {
+          const failure = document.querySelector("#link-notice");
+          if (pasteLink) failure.textContent = "Could not open the shared source. Check the link and your connection.";
+          failure.hidden = false;
+          document.addEventListener("ide-ready", () =>
+            setTimeout(() => { failure.hidden = true; }, 8000), {once:true});
+        }
+      }
+      // A page that frames the IDE keeps its own focus and scroll position.
+      if (!embedded) canvas.focus();
+      canvas.onpointerdown = event => {
+        canvas.focus();
+        canvas.setPointerCapture(event.pointerId);
+      };
+      const ide = compiler(request, embedded, store);
+      if (bundle.length) {
+        ide.incoming = ide.incoming.concat(bundle);
+        ide.imported = true;
+      }
+      await start({
+        locateFile:asset,
+        canvas, arguments:JSON.parse(canvas.dataset.programs).concat(shared), ide,
+        onRuntimeInitialized() {
+          // SDL can miss CSS sizing at startup. Observe the shared parent
+          // because the canvas itself can retain a fixed inline size.
+          new ResizeObserver(([{contentRect}]) => {
+            const w = Math.round(contentRect.width), h = Math.round(contentRect.height);
+            if (w && h) this._ide_resize(w, h);
+          }).observe(canvas.parentElement);
+          ide.wake = () => this._ide_wake();
+          installMobile(this);
+          notice.hidden = true;
+          document.dispatchEvent(new Event("ide-ready"));
+          // webmcp.mjs supplies WebMCP where a desktop browser lacks it. A
+          // phone has no local agent to connect.
+          if (isSecureContext && self === top && (window.toolManager?.registerTool ||
+              document.modelContext?.registerTool || matchMedia("(pointer:fine)").matches))
+            import(asset("webmcp.mjs"))
+              .then(({offerTools}) => offerTools(this, document.querySelector("#agent"), sharedLink))
+              .catch(error => console.error("Agent access unavailable", error));
+        }
+      });
+    } catch (error) {
+      notice.hidden = false;
+      notice.textContent = String(error);
+    }
+  </script></body></html>

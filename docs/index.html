@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to run, share and install x2c programs with x2c.build.">
+<title>Help - x2c.build</title>
+<link rel="icon" href="../ide/x2c-naked.svg" type="image/svg+xml">
+<style>
+  :root {color-scheme:light dark; --ink:#1d1e22; --soft:#5b5f69; --page:#fff; --line:#dcdee3; --link:#b3200f; --code:#f3f4f6}
+  @media (prefers-color-scheme:dark) {:root {--ink:#f5f6f8; --soft:#b6bdca; --page:#17181c; --line:#3a3c43; --link:#9ecaff; --code:#26282e}}
+  * {box-sizing:border-box}
+  body {margin:0; background:var(--page); color:var(--ink); font:17px/1.6 system-ui, sans-serif}
+  main {max-width:42rem; margin:auto; padding:2.5rem 1.25rem 5rem}
+  h1 {margin:0; font-size:2rem; line-height:1.2; letter-spacing:-.02em}
+  h2 {margin:2.75rem 0 .5rem; padding-top:1.5rem; border-top:1px solid var(--line); font-size:1.3rem; line-height:1.3}
+  p, ul, ol {margin:.75rem 0}
+  ul, ol {padding-left:1.4rem}
+  li {margin:.35rem 0}
+  a {color:var(--link)}
+  .lead {color:var(--soft); font-size:1.1rem}
+  .open {display:inline-block; margin-top:.5rem; padding:.7rem 1.2rem; border-radius:.6rem; background:#c82217; color:#fff; font-weight:600; text-decoration:none}
+  code {padding:.1em .3em; border-radius:4px; background:var(--code); font:.9em ui-monospace, monospace}
+</style>
+</head>
+<body>
+<main>
+<h1>x2c.build</h1>
+<p class="lead">Edit an x2c program, press Run and use it in your browser. The compiler runs on your device.</p>
+<a class="open" href="../ide/">Open the IDE</a>
+
+<h2 id="requirements">What you need</h2>
+<p>Use a current version of Chrome or Edge on a computer. On an iPhone or iPad, use Safari 27.3 or later.</p>
+<p>The first Run of the untouched counter uses a prebuilt app. Editing the code and running it loads the compiler. The IDE also prepares an offline copy in the background.</p>
+
+<h2 id="run">Run and stop</h2>
+<ol>
+  <li>Choose a program in the sidebar.</li>
+  <li>Press <b>Run</b>. The program appears in Output.</li>
+  <li>Edit the source and press <b>Run</b> again.</li>
+</ol>
+<p>The current program keeps running until the new one starts. If a build fails, open <b>Build</b> to read the errors. <b>Stop</b> ends the program.</p>
+<p>On a phone, use the Code, Output and Build tabs at the bottom of the screen.</p>
+<p>The IDE saves your work in this browser. Open the red x2c menu and choose <b>New file</b> or <b>New folder</b>. Choose <b>Workspace root</b> to work at the top level.</p>
+<h2 id="workspace">Organize an app</h2>
+<p>A top-level <code>.x</code> file can run on its own. For a project, create a folder and add <code>main.x</code>. From there, use <code>#include "value.x"</code> for a helper in the same folder or <code>#include "lib/value.x"</code> for a shared helper.</p>
+<p>Run builds the selected app, even from a helper tab. A library error appears in Build. You can turn off <b>Use workspace library</b> for an app that does not need the library.</p>
+<p>Drag by the handle to move a file or folder. Hover or swipe left for Delete. Use Undo to restore a deleted item. The tab menu has Find, Replace, Go to line, line numbers and font size.</p>
+<p><b>Export ZIP</b> downloads a copy. <b>Import ZIP</b> adds a dated folder under Imports and leaves your other projects intact. <b>Reset to default workspace</b> removes personal files, imports and saved IDE builds after confirmation.</p>
+
+<h2 id="agents">Build with an agent</h2>
+<ol>
+  <li>Clone the <a href="https://github.com/gwf/x2c-user-app">app starter</a> and open it in your agent. Review the project settings before enabling them.</li>
+  <li>Describe the app you want. Follow the edits in the <a href="../agent/">IDE</a>. Select <b>Connect agent</b> if access is off.</li>
+  <li>Try the running app in Output. Use <b>Disconnect agent</b> to revoke access.</li>
+</ol>
+<p>The starter includes an <a href="https://github.com/gwf/x2c-user-app/blob/main/.mcp.json">MCP configuration</a> for a local relay. It needs Node.js 22 or later. The browser may ask for local network access.</p>
+<p>Use <a href="../agent/">the online IDE</a> for a new agent session. It opens the current release even when another tab still uses an older offline copy. Both show the same saved apps in this browser profile.</p>
+<p>Connected agents can read, change and run your programs. The browser remembers access. Other programs on your computer can call the relay while connected.</p>
+
+<h2 id="input">Type input to a program</h2>
+<p>When a console program waits for input, type a line below its output and press <b>Send</b>. Press <b>EOF</b> to end the input.</p>
+
+<h2 id="download">Download a running app</h2>
+<p>Run a graphical app. On a phone, tap <b>Code</b>. Open the red x2c menu, choose a download and press <b>Save</b> when the file is ready.</p>
+<ul>
+  <li><b>Download HTML</b> gives you a single file that opens offline with fresh state each time.</li>
+  <li><b>Download web app ZIP</b> gives you an installable app. Unzip the files together in their own directory on an HTTPS site. Open the directory online once to enable offline use.</li>
+</ul>
+<p>Downloads use the running build. Press <b>Run</b> to include your latest edits. If an agent is inspecting the app, press <b>Stop</b> first. Use <b>Export ZIP</b> to keep an editable copy of your workspace.</p>
+
+<h2 id="share">Share a program</h2>
+<p>Choose <b>Share build</b> to send the compiled app. Confirm the upload to Pastefy, then scan the QR code or choose <b>Copy link</b>. Anyone with the link can download the build.</p>
+<p>To share code from a project, run the app first and choose <b>Share source</b>. The link includes the entry file and the files the compiler used, including any library dependencies.</p>
+<p>App links start the program automatically. The player downloads the build or compiles the linked source on your device. If a download fails, reconnect and choose <b>Retry</b>.</p>
+<p>To share a draft for editing, use <b>Share source</b> in the IDE. The draft opens in the editor and waits for <b>Run</b>. For a full source link in the player, look for <b>Edit a copy</b> under <b>Share</b> or <b>Install</b>.</p>
+<p>Anyone with a source link can read the code. If the code is too large for the address, the IDE waits for you to choose <b>Upload source</b> before sending it to Pastefy.</p>
+
+<h2 id="install">Install a program on iPhone</h2>
+<ol>
+  <li>Open the app link in Safari. From the iPhone IDE, run the app and tap <b>Install</b>. For a multi-file app, choose <b>Upload build</b> to send the compiled app to Pastefy.</li>
+  <li>Use Safari’s <b>Share</b> menu and choose <b>Add to Home Screen</b>. Tap <b>View More</b> if needed.</li>
+  <li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li>
+  <li>Open the new icon while online. The app starts automatically. Wait for <b>Ready offline</b>.</li>
+</ol>
+<p>The player checks the exact build before launching an installed app. If the runtime or compiler has changed, you may need a new link from the IDE.</p>
+
+<h2 id="offline">Work offline</h2>
+<p>Open the IDE online to download the offline files. Once downloaded you can edit, build and run without a connection. When an update is ready, choose <b>Later</b> or <b>Reload</b>.</p>
+<p>Your apps and the offline copy are stored in this browser. Clearing its website data deletes them.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>Each source file can contain up to 65,535 UTF-8 bytes. ZIP imports accept up to 1,024 entries and 16 MiB of data.</li>
+  <li>Programs have no network access. The file picker shares only the names, relative paths and sizes of files you choose.</li>
+  <li>Files written in an IDE preview or a downloaded HTML app disappear when it stops. A hosted web app from a ZIP can keep files in browser storage for that site.</li>
+  <li>A program can use at most 1 GB of memory.</li>
+  <li>A very large program does not fit in an install link. You can still run it in the IDE.</li>
+</ul>
+
+<h2 id="more">More</h2>
+<p><a href="https://x2c-lang.dev/">Learn the x2c language</a> or read the <a href="../ide/notices.txt">licenses and notices</a>.</p>
+</main>
+</body>
+</html>

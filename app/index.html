@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="">
+<title>x2c app</title>
+
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="icon" href="app-icon.png">
+<script type="module">
+import "./offline.mjs";</script>
+<link rel="stylesheet" href="./links.css">
+<style>
+  html,body {color-scheme:dark;background:#17181c}
+  body {color:#f5f6f8;font:17px/1.5 system-ui;margin:0}
+  #opening {position:fixed;inset:0;margin:auto;width:20px;height:20px;
+    border:2px solid #ffffff50;border-top-color:white;border-radius:50%;
+    animation:appear 0s .3s backwards,turn .85s .3s linear infinite}
+  @keyframes appear {from {opacity:0}}
+  @keyframes turn {to {transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce) {#opening {animation-name:appear}}
+  main {max-width:24rem;margin:auto;padding:max(14dvh,env(safe-area-inset-top)) 1.5rem 6rem;
+    text-align:center;font-size:14px}
+  h1 {margin:12px 0 0;font-size:20px;overflow-wrap:anywhere}
+  #status {overflow-wrap:anywhere;color:#ccc}
+  main[data-loading] #status::before {content:"";display:inline-block;margin-right:9px;
+    width:12px;height:12px;vertical-align:-2px;border:2px solid #ffffff45;border-top-color:white;
+    border-radius:50%;animation:turn .85s linear infinite}
+  @media (prefers-reduced-motion:reduce) {main[data-loading] #status::before {animation:none}}
+  main[data-loading] :is(a,code):not([hidden]) {display:none}
+  #camera-stop {position:fixed;z-index:3;top:calc(4px + env(safe-area-inset-top));
+    right:calc(4px + env(safe-area-inset-right));background:#94222b;color:white;cursor:pointer;
+    min-height:44px;border:0;border-radius:9px;font:600 14px system-ui;padding:0 12px}
+  #retry, #cancel {border:1px solid #444;border-radius:8px;background:#272727;color:inherit;
+    font:inherit;padding:.45rem 1rem;cursor:pointer}
+  main > a:not([hidden]) {display:block;margin-top:1.5rem;font-size:.875rem}
+  code {color:#b6bdca;font-size:.875rem}
+  main img {border-radius:16px}
+  #file {padding:16px 0;border-top:1px solid #43454c}
+  #file input {font:inherit;max-width:100%;margin-top:10px}
+  a {color:#9ecaff}
+  /* Same footer slot and dimensions as the IDE's expand control. */
+  #install {position:fixed;z-index:2;right:calc(6px + env(safe-area-inset-right));
+    bottom:calc(4px + env(safe-area-inset-bottom));
+    width:36px;height:36px;padding:0;border:none;border-radius:10px;
+    background:transparent;color:#eee;cursor:pointer}
+  #install:not([hidden]) {display:grid;place-items:center}
+  #install svg {width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  #install[data-install] .share, #install:not([data-install]) .install {display:none}
+  #install:hover {background:#272727}
+  #install:active {background:#353535}
+  #install:focus-visible {outline:2px solid #79b9ff}
+  #install[data-touch] {width:44px;height:44px}
+  #app-name {position:fixed;z-index:1;bottom:env(safe-area-inset-bottom);
+    left:calc(12px + env(safe-area-inset-left));right:calc(60px + env(safe-area-inset-right));
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bbb;pointer-events:none;
+    font:500 12px/44px system-ui,sans-serif}
+  body:has(#install[data-touch]) #app-name {line-height:52px}
+  #offline {bottom:calc(env(safe-area-inset-bottom) + 60px)}
+  iframe {display:block;position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);border:0;
+    width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+    height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  #icons summary::before {display:none}
+  #icons img {border-radius:5px}
+  #icons button:not([hidden]) {display:block}
+  #icons button[type=submit] {color:#9ecaff}
+</style>
+</head>
+<body>
+<div id="opening" role="status" aria-label="Opening app"></div>
+<main hidden>
+  <img src="./app-icon.png" alt="" width="68" height="68">
+  <h1>x2c</h1>
+  <code id="identity"></code>
+  <p id="status" role="status">Could not load the player. Reconnect and reopen the app.</p>
+  <button id="cancel" hidden>Cancel build</button>
+  <button id="retry" hidden>Retry</button>
+  <a data-edit hidden>Edit a copy</a>
+  <p id="file" hidden>Choose the matching .wasm file saved from the IDE.<br><input type="file" aria-label="Choose build"></p>
+  <a href="./notices.txt">Licenses and notices</a>
+</main>
+<button id="camera-stop" hidden>Stop camera</button>
+<span id="app-name" hidden></span>
+<button type="button" id="install" aria-label="Share" aria-haspopup="dialog"
+        aria-controls="app-link-dialog" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <g class="share"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/>
+      <circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></g>
+    <path class="install" d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/>
+  </svg>
+</button>
+<dialog id="app-link-dialog" data-links closedby="any" aria-labelledby="app-link-title">
+  <header>
+    <h2 id="app-link-title">Share</h2>
+    <span id="running"></span>
+    <form method="dialog"><button aria-label="Close">&times;</button></form>
+  </header>
+  <ol id="app-install-steps" hidden>
+    <li>In Safari’s page menu, tap <b>Share</b>.</li>
+    <li>Choose <b>Add to Home Screen</b>. If it’s hidden, tap <b>View More</b>.</li>
+    <li>Leave <b>Open as Web App</b> on and tap <b>Add</b>.</li>
+    <li>Open the new icon online once to save it for offline use.</li>
+  </ol>
+  <details id="icons" hidden>
+    <summary><img alt="" width="18" height="18">Home Screen icon</summary>
+    <form>
+      <p>Send only a public description to AI Horde. The icon stays on this device.</p>
+      <input name="description" aria-label="Public icon description" placeholder="Describe the icon" maxlength="1000" required autocomplete="off">
+      <button type="submit">Generate icon</button>
+      <button type="button">Use default icon</button>
+      <p role="status"></p>
+    </form>
+  </details>
+  <button type="button" data-link-copy aria-live="polite" hidden>Copy link</button>
+  <button type="button" data-link-share hidden>Share link</button>
+  <details data-link-qr hidden>
+    <summary>QR code</summary>
+    <div></div>
+  </details>
+  <input data-link-field aria-label="Link" readonly hidden>
+  <p data-link-status role="status"></p>
+  <a id="edit" data-edit hidden>Edit a copy</a>
+</dialog>
+<output id="offline" hidden></output>
+<!-- Publish the manifest during parsing, before WebKit records the launch URL. -->
+<script src="./player-8ef5a04ff84046cc.js" onerror="document.getElementById('opening').hidden=true;document.querySelector('main').hidden=false"></script>
+</body>
+</html>

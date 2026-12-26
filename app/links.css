@@ -1,0 +1,116 @@
+/* Shared browser actions for the IDE and standalone player. Follow the
+   dark CUI menu, with larger targets for touch and room for safe areas. */
+#install, [data-links] :is(button, summary, a) {-webkit-tap-highlight-color: transparent}
+dialog[data-links] {
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding: 6px;
+  overscroll-behavior: contain;
+  border: 1px solid #3b3b3b;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px #0006;
+  background: #1e1e1e;
+  color: #eee;
+  font: 500 13px/1.4 system-ui, sans-serif;
+  color-scheme: dark;
+}
+dialog[data-links]::backdrop {background: #0005}
+#app-link-dialog {
+  width: min(288px, calc(100vw - 24px));
+  margin: auto 0 0 auto;
+  inset: auto calc(8px + env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) auto;
+  max-height: calc(100dvh - 60px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+#app-link-dialog::backdrop {background: #0002}
+[data-links] header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 0 5px 10px; margin: 0 0 5px;
+  border-bottom: 1px solid #373737;
+}
+[data-links] h2 {flex: none; margin: 0; font: 600 14px/1.3 system-ui, sans-serif}
+[data-links] #running {white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #aaa; font-size: 12px}
+[data-links] header :is(form, button) {margin-left: auto}
+[data-links] :is(button, summary, a) {
+  box-sizing: border-box; border: 0; border-radius: 7px;
+  background: transparent; color: inherit; font: inherit; text-align: left;
+  text-decoration: none; list-style: none; cursor: pointer;
+  min-height: 36px; width: 100%; padding: 8px 10px;
+}
+[data-links] :is(button, summary, a):not([hidden]) {
+  display: grid; grid-template-columns: 18px 1fr; align-items: center; column-gap: 10px;
+}
+[data-links] summary::-webkit-details-marker {display: none}
+[data-links] header button:not([hidden]) {
+  display: block; min-height: 32px; width: 32px; padding: 0;
+  text-align: center; font: 400 20px/1 system-ui, sans-serif; color: #bbb;
+}
+[data-links] :is(button, summary, a):hover {background: #303030; color: #fff}
+[data-links] :is(button, summary, a):active {background: #393939}
+[data-links] :focus-visible {outline: 2px solid #79b9ff; outline-offset: -2px}
+[data-links] button:disabled {opacity: .6; cursor: default}
+[data-links] small {grid-column: 2; font-size: 12px; color: #b8b8b8; margin-top: 1px}
+[data-links] p {margin: 10px; color: #ccc; font-weight: 400; overflow-wrap: anywhere}
+[data-links] p:empty {display: none}
+[data-links] input {
+  box-sizing: border-box; width: calc(100% - 20px); padding: 8px; margin: 6px 10px 0;
+  border: 1px solid #494949; border-radius: 6px; background: #141414; color: inherit;
+  user-select: text; -webkit-user-select: text; touch-action: auto; font-size: 16px;
+}
+[data-links] [data-link-consent] button:not([hidden]) {
+  display: block; background: #eee; color: #171717; text-align: center; font-weight: 600;
+}
+[data-links] [data-link-qr] svg {
+  display: block; max-width: 100%; margin: 6px auto; height: auto; shape-rendering: crispEdges;
+}
+[data-links] summary {position: relative}
+[data-links] summary::after {
+  content: ""; position: absolute; right: 15px; top: calc(50% - 4px);
+  width: 6px; height: 6px; border: solid #aaa; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+[data-links] details[open] summary::after {transform: rotate(225deg); top: calc(50% - 1px)}
+[data-links] ol {margin: 10px 0 6px; padding: 0 12px 6px 30px; border-bottom: 1px solid #373737}
+[data-links] li {margin: 0 0 8px; font-weight: 400; padding-left: 4px; color: #ccc}
+[data-links] li b {color: #eee; font-weight: 600}
+[data-links] :is([data-link-copy], [data-link-share], [data-link-open], a, summary, button[value=source], button[value=build])::before {
+  content: ""; width: 17px; height: 17px; background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+[data-link-copy] {--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Crect x='8' y='8' width='13' height='13' rx='2'/%3E%3Cpath d='M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2'/%3E%3C/svg%3E")}
+[data-links] [data-copied] {--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m4 12 5 5L20 6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E"); color: #9fddae}
+[data-link-share], [data-link-open] {--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3' stroke='black' stroke-width='1.8' fill='none'/%3E%3C/svg%3E")}
+[data-links] [data-edit], [data-links] button[value=source] {--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16' stroke='black' stroke-width='1.8' fill='none'/%3E%3C/svg%3E")}
+[data-links] button[value=build] {--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 4v16l15-8Z' stroke='black' stroke-width='1.8' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")}
+[data-links] summary {--icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zm10 0h3v3h5v3m0-8v2m-8 3v3h3' stroke='black' stroke-width='1.8' fill='none'/%3E%3C/svg%3E")}
+@media (any-pointer: coarse), (max-width: 520px) {
+  dialog[data-links], #app-link-dialog {
+    margin: auto auto 0; inset: auto 0 calc(env(safe-area-inset-bottom) + 8px);
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    width: 420px; font-size: 15px; border-radius: 16px;
+  }
+  #app-link-dialog::backdrop {background: #0006}
+  [data-links] h2 {font-size: 16px}
+  [data-links] small, [data-links] #running {font-size: 13px}
+  [data-links] :is(button, summary, a), [data-links] header button:not([hidden]) {min-height: 44px}
+  [data-links] header button:not([hidden]) {width: 44px}
+}
+
+/* Host messages float over the running canvas without changing its size. */
+#offline:not([hidden]) {
+  position: fixed; z-index: 3; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px; width: max-content;
+  max-width: calc(100vw - 48px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  padding: 6px 8px 6px 12px; background: #222; color: #eee;
+  box-shadow: 0 4px 18px #0005; border: 1px solid #404040; border-radius: 12px;
+  font: 500 13px/1.4 system-ui, sans-serif; overflow-wrap: anywhere;
+}
+#offline:is([data-state="ready"],[data-state="preparing"]) {pointer-events: none; padding: 8px 12px}
+#offline button {
+  font: inherit; border: 0; color: inherit; background: transparent;
+  padding: 7px 10px; border-radius: 7px; cursor: pointer;
+}
+#offline button:last-child {background: #eee; color: #171717}
+#offline button:hover {box-shadow: inset 0 0 0 1px #999}
+@media (any-pointer: coarse) {#offline button {min-height: 44px}}
