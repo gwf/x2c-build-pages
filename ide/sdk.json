@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "revision": "0e92bec01449f004656b8120007166baca69049f10e1b3bb0b4c3eff9f0a05b5",
+  "runtime": "NsdF3iOUT6Xjcd_2yKwJxIvVKAIeCIdKKQ6WCb5PaVE",
+  "assets": {
+    "clang/llvm.core.wasm": {
+      "file": "clang/llvm.core.wasm.gz",
+      "bytes": 22594270,
+      "sha256": "zEZwzr6f7dbFJ4lEtxCKHP29vBaoP3QzpCIvd3o08Ec=",
+      "encoding": "gzip"
+    },
+    "compiler.wasm": {
+      "file": "compiler.wasm",
+      "bytes": 10857416,
+      "sha256": "w3A3Hw9cQMAp6c4LItvq47NpN2LLOik2E5e0w71vRac="
+    },
+    "interfaces.gz": {
+      "file": "interfaces.gz",
+      "bytes": 380148,
+      "sha256": "3z+Xo+ef4fFukedA1vJ4y1Ze7kfj6BRaJiIQgxmOG6M="
+    },
+    "sysroot.gz": {
+      "file": "sysroot.gz",
+      "bytes": 3929157,
+      "sha256": "1EiWic9CRF/U7QOxluwzTfnq1dsGkHUIff3JVP1vdZc="
+    },
+    "clang/llvm.core2.wasm": {
+      "file": "clang/llvm.core2.wasm",
+      "bytes": 37626,
+      "sha256": "lgwybrm123rtvBaVQEIVh6LT8/+YfpPWrVtNpDQw/9Q="
+    },
+    "clang/llvm.core3.wasm": {
+      "file": "clang/llvm.core3.wasm",
+      "bytes": 5458,
+      "sha256": "Y2gMBDGSq6xHALvaanjkwZsTn6CGsehy0caRXTekKKg="
+    },
+    "clang/llvm.core4.wasm": {
+      "file": "clang/llvm.core4.wasm",
+      "bytes": 787,
+      "sha256": "9UTcnMRviKDyLRuDmk+whT3OLW4jHYgL0ZdUxZpaI00="
+    },
+    "clang/llvm-resources.tar": {
+      "file": "clang/llvm-resources.tar",
+      "bytes": 1024,
+      "sha256": "X3C/GKCGAHAW6UiwSu07ghA6Nr6kF1W2zd+vEKzjxu8="
+    },
+    "ui/headers.gz": {
+      "file": "ui/headers.gz",
+      "bytes": 191747,
+      "sha256": "EaonsfV4lrbZUerjzkL6HloewuovexcqvrmZXQgcW5I="
+    },
+    "ui/interfaces.gz": {
+      "file": "ui/interfaces.gz",
+      "bytes": 517126,
+      "sha256": "vqOYEf7+JMmCZp7CMb9pDPts9biYeOB7SSgpvMu7/Rs="
+    },
+    "ui/helper.gz": {
+      "file": "ui/helper.gz",
+      "bytes": 335858,
+      "sha256": "5cG+E7lYpMzCXb31PLqCQk2Zm2SPCVTYm7u3BcLiQT0="
+    },
+    "ui/libraries.gz": {
+      "file": "ui/libraries.gz",
+      "bytes": 6726234,
+      "sha256": "otKr+8EI9MTkEaQzNysYgQG1c7KMRoycl6/R/RLxxXU="
+    },
+    "assets.mjs": {
+      "file": "assets.mjs",
+      "bytes": 2301,
+      "sha256": "lvcbnU9sQX+XoisbhbNh5Ap2KIq/rCUsn9GhHCevg+g="
+    },
+    "translate.mjs": {
+      "file": "translate.mjs",
+      "bytes": 87442,
+      "sha256": "s54sXN/iNpmm3KhE0e10fy5QgSjV8wilHx91njAOV14="
+    },
+    "execute.mjs": {
+      "file": "execute.mjs",
+      "bytes": 3856,
+      "sha256": "ad1+ThdnR1/Vgx+zv9UZsTJk3WUgWQd1Mlcavj3phfw="
+    },
+    "project.mjs": {
+      "file": "project.mjs",
+      "bytes": 3061,
+      "sha256": "/6wbhDgWCW7wF+h/dNrHuKLVn2uuH2JjXqLm7qmWDRs="
+    },
+    "engine.mjs": {
+      "file": "engine.mjs",
+      "bytes": 10007,
+      "sha256": "/FHZheCgMlz3zMsCMoFDcJ6ui8Fv5v9d5EiQmclzlQw="
+    },
+    "clang/bundle.js": {
+      "file": "clang/bundle.js",
+      "bytes": 254027,
+      "sha256": "govCA+7/cVTWTkXpw5h+Q6U3Cg94A6BkE79HIHOWEh0="
+    },
+    "ui/host.mjs": {
+      "file": "ui/host.mjs",
+      "bytes": 499145,
+      "sha256": "u4oHWh2RelWK4Y0LaQdq1KwZwt28YnJpxrCZY+Y4uz0="
+    },
+    "ui/camera.mjs": {
+      "file": "ui/camera.mjs",
+      "bytes": 8252,
+      "sha256": "Pk9xq0k54Tc9o2nYM9tfbrSpoKoFdILbcxqixjr3uw8="
+    },
+    "ui/sensors.mjs": {
+      "file": "ui/sensors.mjs",
+      "bytes": 11373,
+      "sha256": "6cvePSx7Sd63xKBtfKfCw8do1LISNT5lbjBwsaGWQF0="
+    },
+    "ui/bindings.json": {
+      "file": "ui/bindings.json",
+      "bytes": 11827,
+      "sha256": "WRzahv7J3RiopPvCcRvFO1pBQmDlw0vfOOU8VwLsxvs="
+    },
+    "ui/inspect.mjs": {
+      "file": "ui/inspect.mjs",
+      "bytes": 51169,
+      "sha256": "ophLUauyYKCtQfc1fsm715e9B6dqvaWrctsLJ5tbTbw="
+    },
+    "ui/toolchain.mjs": {
+      "file": "ui/toolchain.mjs",
+      "bytes": 15649,
+      "sha256": "CPG7BQLONxS9Oj/wHchdN1e3UqtwRBU3ov+wwrhRfo4="
+    },
+    "ui/examples.mjs": {
+      "file": "ui/examples.mjs",
+      "bytes": 291726,
+      "sha256": "YRr51mJL9AWXz2xzMFvD1wro8bdJ+xGMenOj6VakJHY="
+    },
+    "ui/export.mjs": {
+      "file": "ui/export.mjs",
+      "bytes": 8298,
+      "sha256": "CpIgkETT/MbLSLtzYOMvO7Y9RuApI7iJ3e0vcxq+pp8="
+    },
+    "ui/web-app.mjs": {
+      "file": "ui/web-app.mjs",
+      "bytes": 1751,
+      "sha256": "G5yOVf2f3OyDqUG3qKN9lKzxZ+s87ozrNmCtVeuFLd8="
+    },
+    "ui/web-host.mjs": {
+      "file": "ui/web-host.mjs",
+      "bytes": 513087,
+      "sha256": "VQPYEMfAp1QNIu7jUFrNLJiEHNaJjThlzdgGvXh/lwQ="
+    },
+    "ui/notices.txt": {
+      "file": "ui/notices.txt",
+      "bytes": 131315,
+      "sha256": "GzrC73Wk1WDEEXDid/mB9LH5EuBZYZIADHmzGoU+WcQ="
+    },
+    "ui/bundle.mjs": {
+      "file": "ui/bundle.mjs",
+      "bytes": 2992,
+      "sha256": "5TIshOpBkwzzVGfdL3fAjgna61s680l8j64E22ApBzM="
+    },
+    "ui/install.js": {
+      "file": "ui/install.js",
+      "bytes": 7978,
+      "sha256": "K3RWftyC0we23JVDvBBw0y1nWtCGwmNFM8QKrRr0Yxk="
+    },
+    "ui/worker.js": {
+      "file": "ui/worker.js",
+      "bytes": 2405,
+      "sha256": "dKbJjflwnGGeQ8OunP/v8sU76SzVvw/xogEpzMaJYxo="
+    },
+    "ui/zip.mjs": {
+      "file": "ui/zip.mjs",
+      "bytes": 90273,
+      "sha256": "LiGOK9WTSZBj4cVX2ohwsAz/F58LvpsrA2JnoKtCxMo="
+    }
+  }
+}
